@@ -1,0 +1,76 @@
+# GitHub issue form for work the AI Factory can pick up. The copy it comes from is in the AiFactory repository,
+# docs/research/templates/eventsplatform/; change both together.
+# The factory triages issues that carry the label factory:ready.
+# A maintainer adds factory:ready by hand (owner decision 2, 2026-11-22). The form does not add it.
+name: Factory task
+description: Work for the AI Factory. Give enough detail that an agent can do it without questions.
+title: "[factory] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should change, and why, in two or three sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: One checkbox per criterion. The factory checks each one.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: input
+    id: test_command
+    attributes:
+      label: Test command
+      description: The command that proves the change, run from the repository root.
+      value: dotnet test tests/EventsPlatform.Tests/EventsPlatform.Tests.csproj
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Scope paths
+      description: Paths the change may touch, comma separated (for example `API/, tests/`). The factory refuses a change outside them.
+      value: API/, Application/, Domain/, Persistence/, tests/
+    validations:
+      required: true
+  - type: input
+    id: blocked_by
+    attributes:
+      label: Blocked by
+      description: Issue numbers that must be merged first, comma separated.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Task type
+      options:
+        - fix (something is wrong)
+        - feat (something new)
+        - refactor (same behaviour, better code)
+        - test (only tests)
+        - investigation (a question; changes nothing)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - AFK (the factory may run unattended)
+        - HITL (a human answers questions first; the factory does not start these yet)
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      options:
+        - S (under an hour of agent work)
+        - M
+        - L (split it first)
+    validations:
+      required: true
