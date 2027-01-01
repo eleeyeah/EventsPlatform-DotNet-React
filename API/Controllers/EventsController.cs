@@ -11,7 +11,7 @@ public class EventsController(AppDbContext context) : BaseApiController
     [HttpGet]
     public async Task<ActionResult<List<Event>>> GetEvent()
     {
-        return await context.Events.ToListAsync();
+        return await context.Events.OrderBy(e => e.Date).ThenBy(e => e.Id).ToListAsync();
     }
 
     [HttpGet("{id}")]
