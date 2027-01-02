@@ -9,9 +9,17 @@ namespace API.Controllers;
 public class EventsController(AppDbContext context) : BaseApiController
 {
     [HttpGet]
-    public async Task<ActionResult<List<Event>>> GetEvent()
+    public async Task<ActionResult<List<Event>>> GetEvent(string? category = null)
     {
-        return await context.Events.OrderBy(e => e.Date).ThenBy(e => e.Id).ToListAsync();
+        var query = context.Events.AsQueryable();
+
+        if (!string.IsNullOrEmpty(category))
+        {
+            var wanted = category.ToLowerInvariant();
+            query = query.Where(e => e.Category != null && e.Category.ToLower() == wanted);
+        }
+
+        return await query.OrderBy(e => e.Date).ThenBy(e => e.Id).ToListAsync();
     }
 
     [HttpGet("{id}")]
